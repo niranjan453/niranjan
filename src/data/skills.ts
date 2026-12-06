@@ -1,0 +1,18 @@
+export const skills = [
+  ["Frontend Development", "Supporting knowledge", ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Accessibility"]],
+  ["Node.js Backend Development", "Project exposure", ["Node.js", "REST APIs", "Authentication", "Role-based access"]],
+  ["Python Backend Development", "Supporting knowledge", ["Python", "API development", "FastAPI"]],
+  ["Artificial Intelligence", "Project focus", ["AI integration", "Data preparation", "Evaluation"]],
+  ["Machine Learning", "Supporting knowledge", ["Classification", "Feature engineering", "Model evaluation"]],
+  ["Deep Learning", "Supporting knowledge", ["Neural networks", "Transfer learning"]],
+  ["Computer Vision", "Project focus", ["Gesture recognition", "Hand landmarks", "Image processing"]],
+  ["Natural Language Processing", "Project focus", ["Document analysis", "Text extraction", "Semantic search"]],
+  ["Generative AI", "Development focus", ["RAG", "Embeddings", "Source citations"]],
+  ["LLM Applications", "Development focus", ["Prompt design", "Structured outputs", "Retrieval evaluation"]],
+  ["Database Engineering", "Project exposure and supporting knowledge", ["MongoDB", "NoSQL", "MySQL", "PostgreSQL", "Redis", "PostGIS"]],
+  ["Mobile Application Development", "Project exposure", ["Flutter", "Dart", "Firebase", "Location services"]],
+  ["Cloud Computing", "Project exposure", ["AWS", "Firebase", "Deployment"]],
+  ["DevOps", "Project exposure and supporting knowledge", ["Docker", "Git", "GitHub", "CI/CD", "Nginx"]],
+  ["Software Testing", "Project exposure", ["API testing", "Debugging", "Application testing"]],
+  ["Software Architecture", "Supporting knowledge", ["Modular design", "API architecture", "Data modelling"]],
+] as const;
