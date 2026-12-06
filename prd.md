@@ -114,7 +114,7 @@ AI/ML Developer | Backend Engineer | Mobile & Cloud Developer
 
 Primary Tagline
 
-Engineering Intelligent, Scalable Digital Solutions.
+Building software that makes a difference.
 
 Secondary Tagline
 
@@ -138,7 +138,7 @@ Secondary Calls to Action
 
 - Explore My Work
 - Download Resume
-- Hire Me
+- Let’s Work Together
 - Get in Touch
 
 ---
@@ -974,328 +974,26 @@ Resume download must be accessible from relevant sections.
 
 ---
 
-## 13. Premium UI/UX Design System
+## 13. Editorial UI/UX Design System
 
-13.1 Design Philosophy
+Light editorial mode is the default. Base colours are Warm Ivory #F5F3EE, Soft Stone #EAE7DF, Deep Charcoal #22231F, muted grey #5D6258, Forest Olive #485744, Muted Copper #8B5030 and Warm Neutral #D8D6CE. The contact band uses Deep Forest Charcoal #20251F. Warm charcoal dark mode, persistent visitor selection and system preference remain supported.
 
-The website must feature a custom, premium visual identity inspired by high-quality software engineering consultancies, modern SaaS websites, and sophisticated editorial portfolios.
+Display typography uses Instrument Serif, with selective italics. Manrope supports body copy, controls and technical labels. Use readable line lengths, responsive sizing and restrained weight. Reserve small labels for meaningful context. Render names and descriptions as HTML.
 
-The overall design must feel intentional, polished, distinctive, and professionally developed.
+Use a wide editorial grid, thin rules and generous whitespace. Alternate image and text across project entries on desktop, and use an image-first sequence on small screens. Prioritize strong covers for the two commercial projects. Use open experience rows, grouped skills disclosures, service lists with expandable details, and a contact layout centered around the form. Customize interface primitives to match the site.
 
-Avoid:
-
-- Generic portfolio templates
-- Excessive gradients
-- Excessive glassmorphism
-- Random decorative elements
-- Unnecessary glowing effects
-- Repetitive card layouts
-- Overcrowded content
-- Excessive animations
-- Poor visual hierarchy
-- Unprofessional colour combinations
-
-13.2 Colour Palette
-
-Dark Mode
-
-| Element | Colour |
-| --- | --- |
-| Primary Background | #09090B |
-| Secondary Background | #111113 |
-| Surface Background | #18181B |
-| Primary Text | #FAFAFA |
-| Secondary Text | #A1A1AA |
-| Primary Accent | #818CF8 |
-| Border | #27272A |
-| Success | #22C55E |
-
-Light Mode
-
-| Element | Colour |
-| --- | --- |
-| Primary Background | #FAFAFA |
-| Secondary Background | #F4F4F5 |
-| Surface Background | #FFFFFF |
-| Primary Text | #18181B |
-| Secondary Text | #52525B |
-| Primary Accent | #4F46E5 |
-| Border | #E4E4E7 |
-
-Dark mode should be the default visual presentation.
-
-Support light mode, system preferences, and persistent user-selected themes.
-
-13.3 Typography
-
-- Display Font: Manrope
-- Primary Body Font: Geist or Inter
-- Technical Font: JetBrains Mono
-- Fluid responsive typography
-- Clear heading hierarchy
-- Comfortable reading width
-- Consistent font weights
-- Professional line spacing
-- Strong visual contrast
-
-13.4 Layout and Spacing
-
-- Maximum content width: 1440px
-- Twelve-column desktop grid
-- Editorial layouts
-- Selective bento grids
-- Asymmetric featured project sections
-- Generous negative space
-- Consistent spacing tokens
-- Responsive section padding
-- Balanced text and image placement
-
-13.5 Component Design
-
-- Premium navigation bar
-- Primary and secondary buttons
-- Project cards
-- Service cards
-- Technology icons
-- Professional experience timeline
-- Education section
-- FAQ accordion
-- Contact form
-- Toast notifications
-- Loading states
-- Empty states
-- Error states
-- Theme switcher
-- Mobile navigation drawer
-
-13.6 Animations and Micro-Interactions
-
-- Smooth page transitions
-- Subtle scroll reveal animations
-- Project card image transitions
-- Animated navigation indicators
-- Button hover interactions
-- Smooth mobile navigation
-- Subtle background movement
-- Theme transitions
-- Interactive technology icons
-- Accessible focus states
-- Reduced-motion support
-
-Animations must not compromise accessibility, readability, usability, or website performance.
+Keep motion subtle. Use underline, colour and restrained image treatments with a reduced-motion alternative. Support keyboard focus, semantic landmarks, text contrast and touch-friendly controls in both themes.
 
 ---
 
-## 14. Homepage Detailed Design
-
-Section 01 — Navigation
-
-Implement a clean, premium sticky navigation bar.
-
-Left Side: NK. logo
-
-Navigation Items:
-
-- Home
-- About
-- Projects
-- Services
-- Experience
-- Contact
-
-Right Side:
-
-- Dark/light theme switch
-- Hire Me button
-
-Mobile navigation must use an accessible responsive menu.
-
-Section 02 — Hero
-
-Eyebrow Text:
-
-SOFTWARE ENGINEERING · AI · CLOUD
-
-Introduction:
-
-Hi, I'm Niranjan Kumar.
-
-Primary Heading:
-
-Engineering Intelligent, Scalable Digital Solutions.
-
-Supporting Description:
-
-Full Stack Software Developer building modern web applications, intelligent AI systems, mobile platforms, and reliable cloud infrastructure.
-
-Professional Status:
-
-Currently working as a Software Developer Intern at INFURNUS Logistics.
-
-Primary Actions:
-
-- Explore My Work
-- Start a Project
-- Download Resume
-
-Social Links:
-
-- GitHub
-- LinkedIn
-- Email
-
-Visual Requirements:
-
-Use premium abstract technical artwork, architectural illustrations, or original engineering-themed visuals.
-
-Do not use an unrelated person's photograph as the portfolio owner's photograph.
-
-Section 03 — Professional Highlights
-
-Display verified professional highlights:
-
-- Six portfolio projects
-- Two professional internships
-- Currently at INFURNUS Logistics
-- Expected graduation in 2027
-- Full Stack Engineering
-- Artificial Intelligence
-- Cloud & DevOps
-
-Use a compact editorial or bento-style layout.
-
-Do not fabricate experience duration, client counts, revenue figures, or success rates.
-
-Section 04 — Selected Work
-
-Heading:
-
-Built for the Real World.
-
-Display all six portfolio projects.
-
-INFURNUS and UdRah Industries must receive larger featured commercial project layouts.
-
-SignBridge AI, AptiCore, AirRoute, and DocuMind AI must be displayed in a responsive project grid.
-
-Each project card must contain:
-
-- Fixed project cover image
-- Project name
-- Project category
-- Short description
-- Technology tags
-- Project status
-- View Case Study action
-- GitHub or live demo link where available
-
-Section 05 — Technical Expertise
-
-Heading:
-
-Technology Without Boundaries.
-
-Display categorized technical capabilities:
-
-- Frontend Development
-- Backend Development
-- AI & Machine Learning
-- Generative AI
-- Database Engineering
-- Mobile Development
-- Cloud Computing
-- DevOps
-- Software Testing
-
-Use interactive expandable technology groups and recognizable icons.
-
-Section 06 — Professional Experience
-
-Heading:
-
-Professional Journey.
-
-Display a timeline containing:
-
-1. INFURNUS Logistics — Software Developer Intern — Present
-2. UdRah Industries — Backend Developer Intern — Previous Internship
-
-Include verified responsibilities and exact dates once available.
-
-Section 07 — Education
-
-Display:
-
-NIMS University, Jaipur, Rajasthan
-
-Academic Batch: 2023–2027
-
-Expected Graduation: 2027
-
-Section 08 — Services
-
-Heading:
-
-What I Can Build for You.
-
-Display the twelve approved freelancing service categories with concise business-focused descriptions.
-
-Section 09 — Development Process
-
-Heading:
-
-From Idea to Production.
-
-1. Discovery and Requirement Analysis
-2. Product Planning and Architecture
-3. UI/UX Design and Development
-4. Testing and Quality Assurance
-5. Production Deployment
-6. Maintenance and Support
-
-Use a professional process timeline or structured editorial layout.
-
-Section 10 — Frequently Asked Questions
-
-Include questions covering:
-
-- What types of projects do you develop?
-- Which technologies do you work with?
-- Do you work with international clients?
-- How are project costs determined?
-- How long does development take?
-- Do you provide post-launch support?
-- Can you improve an existing application?
-- Who owns the final source code?
-- Do you provide cloud deployment?
-
-Answers must avoid unrealistic guarantees.
-
-Section 11 — Final Contact CTA
-
-Heading:
-
-Let's Build Something Exceptional.
-
-Description:
-
-Have an idea, a business challenge, or a product you want to bring to life? Let's discuss how technology can make it happen.
-
-CTA: Start a Project
-
-Section 12 — Footer
-
-Include:
-
-- NK. branding
-- Niranjan Kumar
-- Professional title
-- Navigation links
-- GitHub
-- LinkedIn
-- Professional email
-- Privacy Policy
-- Dynamic copyright year
+## 14. Homepage Composition
+
+- A compact NK. wordmark, clear navigation, theme control, accessible mobile menu and a single contact CTA.
+- An asymmetric introduction with one workspace image and the headline “Building software that makes a difference.” Identify Niranjan Kumar, his professional title, current organization and location. Link to selected work and the contact form. Include verified social and resume links when supplied.
+- A selected-work index with all six case studies, led by INFURNUS and UdRah Industries. Include the project title, status, category, summary, focused technology labels and case-study link.
+- Experience and education as open editorial rows. Include both internships, their verified status and responsibilities, NIMS University, the 2023–2027 batch and expected graduation in 2027.
+- Expandable technical expertise, the twelve approved services, a six-stage working process, and the nine FAQ topics covering project types, technology, international work, pricing, time, support, existing applications, ownership and deployment.
+- A plain contact invitation and footer with identity, navigation, privacy information, verified contact and profile links, and the current copyright year.
 
 ---
 
@@ -1457,7 +1155,7 @@ Visual Type: RAG-powered document question-answering interface.
 16.8 Asset Implementation Rules
 
 - Download and locally store approved images.
-- Preserve the exact approved image selection.
+- Keep the approved source assets. Apply muted contextual treatments and disclose illustrative imagery.
 - Convert files to WebP or AVIF without unnecessarily altering composition.
 - Use consistent 16:9 or 16:10 cover proportions.
 - Use Next.js Image optimization.
@@ -1470,7 +1168,22 @@ Visual Type: RAG-powered document question-answering interface.
 
 The reference URLs are carried forward from the previous planning document. Their availability, ownership, and commercial usage rights must be verified before implementation.
 
-If permission cannot be obtained, create an original conceptual visual following the approved visual direction and obtain approval before replacing the reference.
+Use the owner-supplied NK-Photos files as the current asset set. Obtain approval for replacements before changing that set. The supplied covers use embedded project names and illustrative interfaces, so the site treats them as temporary covers alongside HTML typography. The workspace hero stays in use with a muted crop. The approved raster logo remains in the repository and the site uses a live-text wordmark. The approved favicon and sharing image remain the active branded assets until matching replacements are approved.
+
+### Proposed replacement photography and illustrations
+
+| Asset | Proposed treatment |
+| --- | --- |
+| INFURNUS | Authorized courier or vehicle dispatch screen in an unbranded phone mockup, or an original photograph of a logistics operation with no visible company or customer data |
+| UdRah Industries | Authorized catalogue or order screen with test records, or neutral packaging on a workbench photographed in natural light |
+| SignBridge AI | Owner-approved hand posture sequence on a neutral background with a minimal landmark overlay |
+| AptiCore | An anonymized sample resume and feedback excerpt on a paper-toned background |
+| AirRoute | Original geospatial diagram with a sourced base map, a discreet air-quality key and two clearly labeled sample routes |
+| DocuMind AI | Original document-to-citation diagram, labeled as a concept while development continues |
+| Hero | Owner-supplied workspace photograph in window light with an open laptop and uncluttered surroundings |
+| Sharing image, logo and favicon | Ivory and charcoal NK. typography with a single copper dot, pending approval of the new raster or vector assets |
+
+A conceptual image must never be described as an implemented interface. Do not expose real records or confidential commercial screens.
 
 ---
 
@@ -1619,7 +1332,7 @@ The entire personal skills catalogue does not need to be installed as website de
 | Programming Language | TypeScript |
 | Styling | Tailwind CSS |
 | UI Components | Customized shadcn/ui |
-| Animations | Motion |
+| Interactions | CSS transitions with reduced-motion support |
 | Icons | Lucide React |
 | Technology Icons | Simple Icons |
 | Theme Management | next-themes |

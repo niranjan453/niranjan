@@ -212,7 +212,7 @@ Do not use claims such as world-class developer, industry-leading expert, guaran
 
 Primary Brand Tagline
 
-Engineering Intelligent, Scalable Digital Solutions.
+Building software that makes a difference.
 
 Supporting Brand Tagline
 
@@ -225,7 +225,7 @@ Start a Project
 Secondary CTAs
 
 - Explore My Work
-- Hire Me
+- Let’s Work Together
 - Download Resume
 - Get in Touch
 
@@ -530,86 +530,16 @@ Never invent skill proficiency percentages.
 
 ## 12. DESIGN INTELLIGENCE
 
-UI/UX quality is a fundamental requirement of this platform.
+NK. uses a light editorial design with contemporary Swiss typography, architectural spacing and an independent studio sensibility. The NK. wordmark, project imagery and clear technical writing carry the identity.
 
-The website must look professionally designed rather than automatically generated from a generic template.
+- Default theme uses Warm Ivory #F5F3EE, Soft Stone #EAE7DF, Deep Charcoal #22231F, accessible muted text #5D6258, Forest Olive #485744, Muted Copper #8B5030 and Warm Neutral #D8D6CE.
+- Use Deep Forest Charcoal #20251F for intentional full-width sections. Dark mode uses warm charcoal #252720, sand-toned text and muted olive or copper accents. Follow system preference when selected and persist the visitor's theme.
+- Use Instrument Serif for display titles and Manrope for body, controls, navigation and small text. Set useful information in HTML and use accent colour sparingly.
+- Give every section a composition suited to its purpose. Put project imagery beside short, substantive case-study text. Use ruled lists for services and skills, open rows for experience, and a plain two-column contact form on wide screens.
+- Use understated underline, colour and image treatments. Support reduced motion, visible focus and touch-friendly controls.
+- Avoid luminous effects, decorative technology badges, repeated card grids, embedded marketing headlines and gratuitous motion.
 
-Every design decision must consider:
-
-- Visual hierarchy.
-- Typography.
-- Spacing.
-- Alignment.
-- Contrast.
-- Responsiveness.
-- Accessibility.
-- Brand consistency.
-- Visitor engagement.
-- Business conversion.
-
-Visual Philosophy
-
-Use premium editorial design combined with modern software engineering aesthetics.
-
-The interface should be visually distinctive, sophisticated, and memorable without becoming unnecessarily complex.
-
-Use generous negative space, strong typography, intentional layouts, and high-quality visuals.
-
-Approved Visual Direction
-
-- Premium dark mode.
-- Fully supported light mode.
-- Near-black backgrounds.
-- Neutral surface colours.
-- Indigo accent colours.
-- Modern typography.
-- Selective bento grids.
-- Asymmetric project layouts.
-- Editorial case study pages.
-- Consistent spacing.
-- Subtle animations.
-
-Design System
-
-Dark background: #09090B
-
-Secondary background: #111113
-
-Surface: #18181B
-
-Primary text: #FAFAFA
-
-Secondary text: #A1A1AA
-
-Accent: #818CF8
-
-Light background: #FAFAFA
-
-Light primary text: #18181B
-
-Light accent: #4F46E5
-
-Typography:
-
-- Manrope for display typography.
-- Geist or Inter for body content.
-- JetBrains Mono for technical details.
-
-Avoid
-
-- Generic AI-generated website aesthetics.
-- Excessive gradients.
-- Excessive glassmorphism.
-- Random glowing elements.
-- Unnecessary neon effects.
-- Repetitive card layouts.
-- Overcrowded sections.
-- Excessive border radius.
-- Distracting animations.
-- Poor mobile layouts.
-- Decorative elements without purpose.
-
-The design must create a strong first impression while remaining practical and accessible.
+See the PRD for responsive composition and the asset replacement brief.
 
 ---
 
@@ -675,7 +605,7 @@ Store authorized assets locally and optimize them appropriately.
 
 Use the exact approved images wherever usage permission permits.
 
-If an approved image is unavailable or cannot legally be used, report the issue and propose an original replacement.
+Audit the supplied covers for colour, typography, provenance and suitability. Keep approved source files intact. Use labeled, muted treatments while an approved replacement is pending. Propose replacements before removing approved images.
 
 Never present another developer's project screenshots as the owner's implemented software.
 
@@ -793,7 +723,7 @@ Primary implementation stack:
 - TypeScript.
 - Tailwind CSS.
 - Customized shadcn/ui components.
-- Motion.
+- CSS transitions with reduced-motion support.
 - Lucide React.
 - Simple Icons.
 - Next.js Route Handlers.

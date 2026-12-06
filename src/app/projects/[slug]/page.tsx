@@ -26,10 +26,11 @@ export default async function CaseStudy({ params }: Props) {
   return <>
     <article className="wrap case-study">
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/projects">Projects</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
-      <p className="eyebrow">{project.category} · {project.status}</p>
-      <h1>{project.name}<span>{project.title}</span></h1><p className="lede">{project.summary}</p>
-      <figure><div className="case-cover"><Image src={"/images/projects/" + project.slug + ".webp"} alt={project.alt} fill preload sizes="(max-width: 1488px) 95vw, 1440px" /></div>
-        <figcaption>Illustrative project cover</figcaption></figure>
+      <header className="case-masthead"><div>
+      <p className="eyebrow">{project.category}</p>
+      <h1>{project.name}<span>{project.title}</span></h1><p className="lede">{project.summary}</p><p className="case-status">{project.status}</p></div>
+      <figure className="case-hero"><div className="case-cover"><Image src={"/images/projects/" + project.slug + ".webp"} alt={project.alt} fill loading="eager" fetchPriority="high" sizes="(max-width: 760px) 92vw, 48vw" /></div>
+        <figcaption>Illustrative project cover</figcaption></figure></header>
       <div className="case-content">
         <section><h2>Problem & objectives</h2><p>{project.problem}</p><h3>Solution overview</h3><p>{project.solution}</p></section>
         <section><h2>Role & contribution</h2><p>{project.role}</p><h3>{isCommercial ? "Platform capabilities" : "Areas of exploration"}</h3>
@@ -47,6 +48,6 @@ export default async function CaseStudy({ params }: Props) {
         { "@type": "ListItem", position: 3, name: project.name, item: url },
       ] }} />
     </article>
-    <section className="wrap section"><SectionHead label="Portfolio" title="Related projects." /><ProjectGrid entries={related} /></section><ContactCTA />
+    <section className="wrap section"><SectionHead title="Related projects." /><ProjectGrid entries={related} /></section><ContactCTA />
   </>;
 }

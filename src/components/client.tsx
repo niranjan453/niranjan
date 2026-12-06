@@ -5,13 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, SunMoon } from "lucide-react";
 import { ThemeProvider, useTheme } from "next-themes";
-import { motion, useReducedMotion } from "motion/react";
 import { track } from "@vercel/analytics";
 import { navigation } from "@/data/personal";
 import { Button } from "./ui/button";
 
 export function Themes({ children }: { children: ReactNode }) {
-  return <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>{children}</ThemeProvider>;
+  return <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>{children}</ThemeProvider>;
 }
 
 export function NavMenu() {
@@ -38,21 +37,15 @@ export function NavMenu() {
         aria-current={(href === "/" ? path === href : path === href || path.startsWith(href + "/")) ? "page" : undefined}>{label}</Link>)}
     </nav>
     <div className="nav-actions">
-      <button className="icon-button" aria-label="Cycle color theme: dark, light, system" title="Cycle color theme"
-        onClick={() => setTheme(theme === "dark" ? "light" : theme === "light" ? "system" : "dark")}><SunMoon size={19} /></button>
-      <Button asChild><Link href="/contact">Hire Me</Link></Button>
+      <button className="icon-button" aria-label="Cycle color theme: light, dark, system" title="Cycle color theme"
+        onClick={() => setTheme(theme === "light" ? "dark" : theme === "dark" ? "system" : "light")}><SunMoon size={19} /></button>
+      <Button asChild><Link href="/contact">Get in touch</Link></Button>
       <button id="menu-toggle" className="icon-button menu-toggle" aria-label={open ? "Close menu" : "Open menu"}
         aria-controls="main-navigation" aria-expanded={open} onClick={() => setOpenOn(open ? null : path)}>
         {open ? <X size={22} /> : <Menu size={22} />}
       </button>
     </div>
   </>;
-}
-
-export function Reveal({ children }: { children: ReactNode }) {
-  const reducedMotion = useReducedMotion();
-  return <motion.div initial={false} whileInView={reducedMotion ? undefined : { y: [5, 0] }}
-    transition={{ duration: 0.35 }} viewport={{ once: true }}>{children}</motion.div>;
 }
 
 export function trackEvent(name: string) {

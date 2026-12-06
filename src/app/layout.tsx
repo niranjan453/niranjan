@@ -6,8 +6,8 @@ import { Brand, Footer, StructuredData } from "@/components/portfolio";
 import { personal, education, experience } from "@/data/personal";
 import { analyticsEnabled, siteBase, siteUrl } from "@/lib/site";
 import "@fontsource-variable/manrope/wght.css";
-import "@fontsource-variable/geist/wght.css";
-import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

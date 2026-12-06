@@ -44,27 +44,27 @@ test("mobile menu, focus and persistent theme", async ({ page }, testInfo) => {
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Projects" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   const theme = page.getByRole("button", { name: /cycle color theme/i });
-  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.locator("html")).toHaveClass(/light/);
   await theme.click();
-  await expect(page.locator("html")).toHaveClass(/light/);
+  await expect(page.locator("html")).toHaveClass(/dark/);
   await page.reload();
-  await expect(page.locator("html")).toHaveClass(/light/);
+  await expect(page.locator("html")).toHaveClass(/dark/);
   if (["Chrome", "Chromium"].includes(testInfo.project.name)) {
     await page.goto("/");
-    await expect(page.locator("html")).toHaveClass(/light/);
-    await page.screenshot({ path: testInfo.outputPath("home-light-390.png") });
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.screenshot({ path: testInfo.outputPath("home-dark-390.png") });
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.screenshot({ path: testInfo.outputPath("home-light-1440.png") });
+    await page.screenshot({ path: testInfo.outputPath("home-dark-1440.png") });
   }
-  await page.emulateMedia({ colorScheme: "dark" });
+  await page.emulateMedia({ colorScheme: "light" });
   await theme.click();
-  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.locator("html")).toHaveClass(/light/);
 });
 
 test("project navigation discovers exactly six case studies", async ({ page }) => {
   await page.goto("/projects");
-  await expect(page.getByRole("link", { name: /View .+ case study/ })).toHaveCount(6);
-  await page.getByRole("link", { name: "View AirRoute case study" }).click();
+  await expect(page.getByRole("link", { name: /View case study for .+/ })).toHaveCount(6);
+  await page.getByRole("link", { name: "View case study for AirRoute" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("AirRoute");
   await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible();
 });
@@ -102,4 +102,17 @@ test("custom 404 and security headers", async ({ page }) => {
   expect(response?.status()).toBe(404);
   expect(response?.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
   await expect(page.getByRole("heading", { level: 1, name: "Page not found." })).toBeVisible();
+});
+
+test("service details expand and the enquiry carries the chosen service", async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/turnstile/**", (route) => route.fulfill({
+    contentType: "application/javascript", body: "window.turnstile={render(){return 'test-widget';},remove(){}};",
+  }));
+  await page.goto("/services#frontend");
+  const service = page.locator("#frontend");
+  await expect(service.getByText("Responsive UI", { exact: false })).toBeHidden();
+  await service.getByText("Capabilities and deliverables").click();
+  await expect(service.getByText("Responsive UI", { exact: false })).toBeVisible();
+  await service.getByRole("link", { name: "Enquire about this service" }).click();
+  await expect(page.getByLabel("Required service")).toHaveValue("frontend");
 });
