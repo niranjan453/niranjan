@@ -1,17 +1,13 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, GraduationCap, Github, Linkedin, Mail, Download } from "lucide-react";
+import { ArrowUpRight, GraduationCap, Github, Linkedin, Mail, Phone, Download } from "lucide-react";
 import { siMongodb, siNextdotjs, siNodedotjs, siPostgresql, siPython, siReact, siRedis, siTypescript, siMysql, siFlutter, siDocker } from "simple-icons";
 import { personal, navigation, experience, education } from "@/data/personal";
 import { services } from "@/data/services";
 import { skills } from "@/data/skills";
 import { projects, type Project } from "@/data/projects";
 import { ActionLink } from "./client";
-
-const resumeExists = existsSync(join(process.cwd(), "public", "resume.pdf"));
 
 export function Brand() {
   return <Link className="brand" href="/" aria-label={personal.brand + " " + personal.name + " home"}>NK<span>.</span></Link>;
@@ -27,34 +23,33 @@ export function SectionHead({ label, title, children }: { label?: string; title:
   return <header className="section-head"><div>{label && <p className="eyebrow">{label}</p>}<h2>{title}</h2></div>{children}</header>;
 }
 
-export function StartLink({ href = "/contact", label = "Start a Project", secondary = false }: { href?: string; label?: string; secondary?: boolean }) {
+export function StartLink({ href = "/contact?purpose=freelance", label = "Start a Project", secondary = false }: { href?: string; label?: string; secondary?: boolean }) {
   return <ActionLink href={href} event="Project enquiry CTA" className={secondary ? "button secondary" : "button primary"}>{label}<ArrowUpRight size={17} aria-hidden="true" /></ActionLink>;
 }
 
 export function Resume() {
-  return resumeExists ? <ActionLink href="/resume.pdf" event="Resume download" className="button secondary" download>
-    <Download size={16} aria-hidden="true" /> Download Resume
-  </ActionLink> : null;
+  return <Link href="/resume" className="button secondary"><Download size={16} aria-hidden="true" /> Professional resumes</Link>;
 }
 
-export function SocialLinks() {
+export function SocialLinks({ showAddress = false }: { showAddress?: boolean }) {
   return <div className="socials">
-    {personal.github && <ActionLink href={personal.github} event="GitHub link"><Github size={18} aria-hidden="true" />GitHub</ActionLink>}
-    {personal.linkedin && <ActionLink href={personal.linkedin} event="LinkedIn link"><Linkedin size={18} aria-hidden="true" />LinkedIn</ActionLink>}
-    {personal.email && <a href={"mailto:" + personal.email}><Mail size={18} aria-hidden="true" />Email</a>}
+    <ActionLink href={personal.github} event="GitHub link"><Github size={18} aria-hidden="true" />GitHub</ActionLink>
+    <ActionLink href={personal.linkedin} event="LinkedIn link"><Linkedin size={18} aria-hidden="true" />LinkedIn</ActionLink>
+    <a href={"mailto:" + personal.email}><Mail size={18} aria-hidden="true" />{showAddress ? personal.email : "Email"}</a>
+    {showAddress && <a href={"tel:" + personal.phone}><Phone size={18} aria-hidden="true" />{personal.phone}</a>}
   </div>;
 }
 
 export function Footer() {
   return <footer className="footer"><div className="wrap footer-grid">
-    <div><Brand /><p><strong>{personal.name}</strong><br />{personal.title}<br />{personal.location}</p><SocialLinks /></div>
+    <div><Brand /><p><strong>{personal.name}</strong><br />{personal.title}<br />{personal.location}</p><SocialLinks showAddress /></div>
     <nav aria-label="Footer navigation">{navigation.slice(1).map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}</nav>
     <div className="footer-legal"><Link href="/privacy">Privacy Policy</Link><span>© {new Date().getFullYear()} {personal.name}</span></div>
   </div></footer>;
 }
 
 export function ProjectImage({ project, priority = false }: { project: Project; priority?: boolean }) {
-  return <Image src={"/images/projects/" + project.slug + ".webp"} alt={project.alt} fill preload={priority}
+  return <Image src={"/images/projects/" + project.cover} alt={project.alt} fill preload={priority}
     sizes={priority ? "(max-width: 1488px) 95vw, 1440px" : "(max-width: 680px) 95vw, (max-width: 1100px) 48vw, 650px"} />;
 }
 
@@ -63,15 +58,15 @@ export function Tags({ items }: { items: readonly string[] }) {
 }
 
 export function ProjectGrid({ entries = projects }: { entries?: readonly Project[] }) {
-  return <div className={entries.length === projects.length ? "project-index" : "project-index related"}>{entries.map((project) => <article className="project-entry" key={project.slug}>
-    <figure><div className={"project-image " + project.slug}><ProjectImage project={project} /></div>
-      <figcaption>Illustrative cover</figcaption></figure>
+  return <div className={entries.length === projects.length ? "project-index" : "project-index related"}>{entries.map((project) => <article className={project.cover ? "project-entry" : "project-entry text-only"} key={project.slug}>
+    {project.cover && <figure><div className={"project-image " + project.slug}><ProjectImage project={project} /></div>
+      <figcaption>Illustrative cover</figcaption></figure>}
     <div className="project-copy">
       <p className="project-meta"><span className="project-number">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span><span>{project.category}</span></p>
       <h3>{project.name}</h3>
       <p className="project-title">{project.title}</p>
       <p>{project.summary}</p>
-      <p className="project-status">{project.status}</p>
+      <p className="project-status">{project.achievement || project.status}</p>
       <Tags items={project.stack.slice(0, 3)} />
       <Link className="text-link" href={"/projects/" + project.slug} aria-label={"View case study for " + project.name}>View case study <ArrowUpRight size={17} aria-hidden="true" /></Link>
     </div>
@@ -81,7 +76,7 @@ export function ProjectGrid({ entries = projects }: { entries?: readonly Project
 export function ContactCTA() {
   return <section className="contact-band"><div className="wrap contact-band-inner">
     <div><h2>Have a project in mind?</h2>
-      <p>Tell me what you’re building and where you need help.</p></div><StartLink label="Let’s Work Together" />
+      <p>{personal.availability}</p><SocialLinks showAddress /></div><StartLink label="Let’s Work Together" />
   </div></section>;
 }
 

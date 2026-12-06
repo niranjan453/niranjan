@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/contact/route";
+import { POST as SEND_RESUME } from "@/app/api/resume/send/route";
+import * as resumeFiles from "@/lib/resumes";
 import { enquiry, testEnvironment } from "../fixture";
 
-const { send } = vi.hoisted(() => ({ send: vi.fn() }));
+const { send, sendSingle } = vi.hoisted(() => ({ send: vi.fn(), sendSingle: vi.fn() }));
 vi.mock("resend", () => ({
-  Resend: class { batch = { send }; },
+  Resend: class { batch = { send }; emails = { send: sendSingle }; },
 }));
 
 const origin = "http://localhost:3000";
@@ -20,16 +22,18 @@ function request(input: unknown = enquiry, override: Record<string, string> = {}
 let counters: Map<string, number>;
 let reservations: Map<string, string>;
 let challengeAllowed: boolean;
+let challengeAction: string;
 
 beforeEach(() => {
   counters = new Map();
   reservations = new Map();
   challengeAllowed = true;
+  challengeAction = "contact";
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", origin);
   for (const [name, value] of Object.entries(testEnvironment)) vi.stubEnv(name, value);
   vi.stubGlobal("fetch", vi.fn(async (input: string, init: RequestInit) => {
     if (input.includes("turnstile")) {
-      return Response.json({ success: challengeAllowed, hostname: "localhost", action: "contact" });
+      return Response.json({ success: challengeAllowed, hostname: "localhost", action: challengeAction });
     }
     const [command, scriptOrKey, , key, arg] = JSON.parse(String(init.body));
     if (command === "SET") {
@@ -45,6 +49,7 @@ beforeEach(() => {
     reservations.set(key, current);
     return Response.json({ result: current });
   }));
+  sendSingle.mockResolvedValue({ data: { id: "accepted" }, error: null });
   send.mockResolvedValue({ data: { data: [{ id: "owner-message" }, { id: "client-message" }] }, error: null });
 });
 
@@ -53,13 +58,14 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   send.mockReset();
+  sendSingle.mockReset();
 });
 
 describe("POST /api/contact", () => {
   it("accepts both provider messages with validated reply addresses", async () => {
     const response = await POST(request());
     expect(response.status).toBe(202);
-    expect(await response.json()).toMatchObject({ ok: true, reference: expect.stringMatching(/^[A-F0-9]{12}$/) });
+    expect(await response.json()).toMatchObject({ ok: true, reference: expect.stringMatching(/^[A-F0-9]{16}$/) });
     expect(send).toHaveBeenCalledWith([
       expect.objectContaining({ to: "owner@example.com", replyTo: enquiry.email }),
       expect.objectContaining({ to: enquiry.email, replyTo: "owner@example.com" }),
@@ -102,7 +108,7 @@ describe("POST /api/contact", () => {
       Host: "127.0.0.1:3000",
     }));
     expect(response.status).toBe(503);
-    expect(await response.json()).toMatchObject({ ok: false, message: "Online enquiries are temporarily unavailable." });
+    expect(await response.json()).toMatchObject({ ok: false, message: "Please use the professional email address on the contact page." });
   });
 
   it("rejects cross-origin requests", async () => {
@@ -116,7 +122,7 @@ describe("POST /api/contact", () => {
   it("returns field errors for invalid input", async () => {
     const response = await POST(request({ ...enquiry, consent: false }));
     expect(response.status).toBe(422);
-    expect(await response.json()).toMatchObject({ fields: { consent: ["Consent is required to submit an enquiry."] } });
+    expect(await response.json()).toMatchObject({ fields: { consent: ["Consent is required."] } });
   });
 
   it("limits request body size", async () => {
@@ -127,5 +133,76 @@ describe("POST /api/contact", () => {
     vi.stubEnv("RESEND_API_KEY", "");
     expect((await POST(request())).status).toBe(503);
     expect(send).not.toHaveBeenCalled();
+  });
+});
+
+function resumeRequest(resume: string, token = "resume-test-token") {
+  return new Request(origin + "/api/resume/send", {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify({ name: enquiry.name, email: enquiry.email, resume, consent: true, token }),
+  });
+}
+
+describe("resume delivery", () => {
+  it.each([
+    ["ai-ml", ["niranjan-kumar-ai-ml-resume.pdf"]],
+    ["full-stack", ["niranjan-kumar-full-stack-resume.pdf"]],
+    ["both", ["niranjan-kumar-ai-ml-resume.pdf", "niranjan-kumar-full-stack-resume.pdf"]],
+  ])("notifies the owner and sends only the %s selection", async (selection, filenames) => {
+    challengeAction = "resume";
+    expect((await SEND_RESUME(resumeRequest(selection))).status).toBe(202);
+    const [owner] = sendSingle.mock.calls[0];
+    const [visitor] = sendSingle.mock.calls[1];
+    expect(owner).toMatchObject({ to: "owner@example.com", replyTo: enquiry.email });
+    expect(owner).not.toHaveProperty("attachments");
+    expect(visitor.to).toBe(enquiry.email);
+    expect(visitor.attachments.map((file: { filename: string }) => file.filename)).toEqual(filenames);
+    for (const attachment of visitor.attachments) {
+      expect(attachment.content.subarray(0, 5).toString()).toBe("%PDF-");
+    }
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("includes the selected attachment with a recruiter enquiry and accepts no project fields", async () => {
+    const input = { ...enquiry, purpose: "full-time", service: "", currency: "", budget: "", resume: "full-stack" };
+    expect((await POST(request(input))).status).toBe(202);
+    expect(sendSingle.mock.calls[1][0].attachments[0].filename).toBe("niranjan-kumar-full-stack-resume.pdf");
+  });
+
+  it("rejects arbitrary file selections before calling the provider", async () => {
+    expect((await SEND_RESUME(resumeRequest("../../.env"))).status).toBe(422);
+    expect(sendSingle).not.toHaveBeenCalled();
+  });
+
+  it("rejects a contact challenge on the resume endpoint", async () => {
+    expect((await SEND_RESUME(resumeRequest("both"))).status).toBe(403);
+    expect(sendSingle).not.toHaveBeenCalled();
+  });
+
+  it("reports a missing PDF before sending either message", async () => {
+    challengeAction = "resume";
+    vi.spyOn(resumeFiles, "resumeAttachments").mockResolvedValueOnce(null);
+    expect((await SEND_RESUME(resumeRequest("both"))).status).toBe(409);
+    expect(sendSingle).not.toHaveBeenCalled();
+  });
+
+  it("deduplicates accepted resume requests", async () => {
+    challengeAction = "resume";
+    const first = await SEND_RESUME(resumeRequest("both"));
+    const second = await SEND_RESUME(resumeRequest("both", "fresh-token"));
+    expect(await second.json()).toEqual(await first.json());
+    expect(sendSingle).toHaveBeenCalledTimes(2);
+  });
+
+  it("reuses per-message idempotency keys when the visitor email must be retried", async () => {
+    challengeAction = "resume";
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    sendSingle.mockResolvedValueOnce({ data: { id: "owner" }, error: null })
+      .mockResolvedValueOnce({ data: null, error: { message: "provider failure" } });
+    expect((await SEND_RESUME(resumeRequest("both"))).status).toBe(503);
+    expect((await SEND_RESUME(resumeRequest("both", "fresh-token"))).status).toBe(202);
+    expect(sendSingle.mock.calls[2]).toEqual(sendSingle.mock.calls[0]);
+    expect(sendSingle.mock.calls[3]).toEqual(sendSingle.mock.calls[1]);
   });
 });

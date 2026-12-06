@@ -8,7 +8,7 @@ export default function AboutPage() {
   return <><PageIntro label="About" title={"I’m " + personal.name + "."}>
     <p>I’m a {personal.title} in {personal.location}. My work spans web applications, backend engineering, mobile platforms and applied AI.</p>
     <p>I’m a {experience[0].role} at {experience[0].organization} and previously worked as a {experience[1].role} at {experience[1].organization}.</p>
-    <div className="actions"><Resume /><SocialLinks /></div>
+    <div className="actions"><Resume /><SocialLinks showAddress /></div>
   </PageIntro><section className="wrap section after-intro split"><div><SectionHead title="Experience & education." /><Education /></div><ExperienceTimeline /></section>
   <section className="section section-tint"><div className="wrap split"><SectionHead title="Technical expertise." /><Skills /></div></section><ContactCTA /></>;
 }

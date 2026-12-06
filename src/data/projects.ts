@@ -1,6 +1,12 @@
-export const projects = [
+export type Project = {
+  slug: string; name: string; title: string; category: string; status: string; summary: string;
+  problem: string; solution: string; role: string; features: string[]; stack: string[]; flow: string[];
+  challenge: string; evaluation: string; alt: string; cover?: string; achievement?: string; repository?: string;
+};
+
+export const projects: readonly Project[] = [
   {
-    slug: "infurnus", name: "INFURNUS", title: "Mobility & Logistics Platform",
+    slug: "infurnus", cover: "infurnus.webp", name: "INFURNUS", title: "Mobility & Logistics Platform",
     category: "Commercial software", status: "Current internship",
     summary: "Customer, driver and administrative workflows for a connected mobility and logistics platform.",
     problem: "A booking must be coordinated across customers, drivers and operations while location and trip status change.",
@@ -14,7 +20,7 @@ export const projects = [
     alt: "Illustrative cover for mobility and logistics",
   },
   {
-    slug: "udrah", name: "UdRah Industries", title: "E-commerce & Business Management",
+    slug: "udrah", cover: "udrah.webp", name: "UdRah Industries", title: "E-commerce & Business Management",
     category: "Commercial software", status: "Previous internship",
     summary: "Backend workflows for product operations, orders, customer records and administrative access.",
     problem: "Store operations depend on consistent catalogue and order data, with different privileges for different administrative roles.",
@@ -28,65 +34,72 @@ export const projects = [
     alt: "Illustrative cover for e-commerce and business management",
   },
   {
-    slug: "signbridge-ai", name: "SignBridge AI", title: "Sign Language Communication",
+    slug: "spring-bridge-ai", cover: "signbridge-ai.webp", name: "Spring Bridge.ai", title: "Sign Language Communication",
     category: "Computer vision · Accessibility", status: "Portfolio preview",
     summary: "A computer vision project exploring how gesture recognition can support sign language communication.",
     problem: "Communication tools often provide limited support for signed input.",
-    solution: "The project direction explores visual hand landmarks and gesture interpretation as input to an accessible communication interface.",
-    role: "Independent project. The original repository and individual implementation scope are pending verification.",
+    solution: "The design uses hand landmark detection and gesture processing to support sign-to-text, text-to-speech and speech-to-sign workflows. Model integration is in development.",
+    role: "Designed the sign recognition system and bidirectional communication workflows.",
     features: ["Hand tracking", "Gesture interpretation", "Text and speech output concepts"],
-    stack: ["Python", "OpenCV", "MediaPipe", "Deep learning"],
+    stack: ["Python", "OpenCV", "MediaPipe", "FastAPI"],
     flow: ["Camera input", "Hand landmarks and gesture model", "Communication interface"],
     challenge: "Gesture recognition must account for motion, occlusion, lighting and variations between signers.",
     evaluation: "Implementation details and recognition results are pending verification.",
     alt: "Illustrative cover for gesture recognition and computer vision",
   },
   {
-    slug: "apticore", name: "AptiCore", title: "Resume Analysis & Career Intelligence",
-    category: "AI · Career technology", status: "Portfolio preview",
-    summary: "An AI project exploring structured resume feedback and career development insights.",
-    problem: "Applicants need actionable feedback about resume structure and skills relevant to a role.",
-    solution: "The project direction explores converting resume content into structured observations with evidence-based recommendations.",
-    role: "Independent project. The relationship between the original AppTi Core and Resume Analyzer records is pending verification.",
-    features: ["Document analysis", "ATS compatibility considerations", "Skill-gap feedback"],
-    stack: ["Next.js", "Python", "NLP", "AI APIs"],
-    flow: ["Resume input", "Extraction and analysis", "Structured feedback"],
-    challenge: "Preserving context across varied resume formats and grounding recommendations in the applicant's own text.",
-    evaluation: "Implemented checks, original project identity and evaluation results are pending verification.",
-    alt: "Illustrative cover for resume analysis",
+    slug: "appti-core", cover: "apticore.webp", name: "AppTi Core", title: "AI-Powered Career Coaching Platform",
+    category: "AI · Career technology", status: "Independent project",
+    summary: "A career coaching platform with resume scoring, skill-gap analysis, learning roadmaps and mock interviews.",
+    problem: "Job seekers need feedback on their resumes and a practical plan for building skills and preparing for interviews.",
+    solution: "The platform brings resume feedback, skill recommendations and interview practice into one career coaching workflow.",
+    role: "Developed the AI career services and REST APIs, and optimized data retrieval with MongoDB indexing.",
+    features: ["ATS resume scoring", "Skill-gap analysis", "Personalized learning roadmaps", "Mock interview evaluation"],
+    stack: ["React", "Next.js", "Node.js", "Express", "MongoDB", "AI APIs"],
+    flow: ["Career profile", "Coaching and evaluation services", "Personalized feedback"],
+    challenge: "Keeping data retrieval responsive when a single coaching session uses several services.",
+    evaluation: "The project was tested with beta users and profiled for API response times and database retrieval latency.",
+    alt: "Illustrative cover for AI-powered career coaching",
   },
   {
-    slug: "airroute", name: "AirRoute", title: "Air Quality Aware Route Optimization",
-    category: "Geospatial · Environmental intelligence", status: "Portfolio preview",
+    slug: "air-route", cover: "airroute.webp", name: "Air Route", title: "Air Quality Aware Route Optimization",
+    category: "Geospatial · Environmental intelligence", status: "Hackathon project",
+    achievement: "First prize at the Hackathon on Climate & Wellbeing, August 23–24, 2026.",
     summary: "A routing project that considers air quality alongside traditional navigation criteria.",
     problem: "Conventional route comparisons tend to prioritize travel time and distance, leaving pollution exposure out of the decision.",
     solution: "The project explores comparing route geometry against air quality observations to explain environmental trade-offs.",
-    role: "Independent technology project. Individual contributions and hackathon records are pending verification.",
+    role: "Integrated real-time air-quality data at route waypoints and designed REST APIs for comparing route conditions.",
     features: ["Air quality overlays", "Alternative route comparison", "Pollution exposure analysis"],
-    stack: ["Python", "Geospatial APIs", "AQI data", "PostGIS"],
+    stack: ["React", "Next.js", "Node.js", "React Native", "Expo", "AQI APIs"],
     flow: ["Route options and AQI inputs", "Geospatial comparison", "Map and route trade-offs"],
     challenge: "Air quality measurements vary across time and space, so route comparisons depend on coverage and data freshness.",
-    evaluation: "Datasets, algorithm details, test results and any hackathon distinction are pending verification.",
+    evaluation: "Route comparisons evaluated average, peak and minimum AQI across sampled waypoints.",
     alt: "Illustrative cover for air quality mapping and routing",
   },
   {
-    slug: "documind-ai", name: "DocuMind AI", title: "Document Intelligence & RAG",
-    category: "Generative AI · Document intelligence", status: "In development",
-    summary: "A document assistant in development for contextual questions, semantic retrieval and source citations.",
+    slug: "resume-analyzer", name: "Resume Analyzer", title: "Resume Analysis",
+    category: "Career technology", status: "Independent project",
+    summary: "A standalone project focused on resume analysis.",
+    problem: "", solution: "", role: "", features: [], stack: [], flow: [],
+    challenge: "", evaluation: "", alt: "",
+  },
+];
+
+export const archivedProject: Project = {
+    slug: "documind-ai", cover: "documind-ai.webp", name: "DocuMind AI", title: "Document Intelligence & RAG",
+    category: "Generative AI · Document intelligence", status: "Future project idea",
+    summary: "A proposed document assistant for contextual questions, semantic retrieval and source citations.",
     problem: "Finding the right information in long documents takes time, especially when an answer draws on several passages.",
     solution: "The proposed retrieval-augmented workflow will index documents, retrieve relevant passages and cite the underlying sources in responses.",
-    role: "Independent generative AI project in development.",
+    role: "Proposed independent generative AI project.",
     features: ["Document ingestion", "Semantic search and question answering", "Summarization and source citations"],
     stack: ["Next.js", "Python", "FastAPI", "Embeddings", "Vector search", "RAG"],
     flow: ["Document ingestion", "Embedding and retrieval", "Answers with citations"],
     challenge: "Retrieval quality and traceable citations must hold up when the relevant passages span pages or formats.",
     evaluation: "Implementation, end-to-end evaluation and public repository publication are pending.",
     alt: "Illustrative cover for document retrieval and analysis",
-  },
-] as const;
-
-export type Project = (typeof projects)[number];
+  };
 
 export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+  return projects.find((project) => project.slug === slug) || (slug === archivedProject.slug ? archivedProject : undefined);
 }

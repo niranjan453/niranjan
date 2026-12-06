@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           { "@type": "Person", "@id": new URL("#person", siteBase).href, name: personal.name, jobTitle: personal.title,
             url: siteBase.href, worksFor: { "@type": "Organization", name: experience[0].organization },
             affiliation: { "@type": "EducationalOrganization", name: education.university },
-            sameAs: [personal.github, personal.linkedin].filter(Boolean) },
+            email: personal.email, telephone: personal.phone, sameAs: [personal.github, personal.linkedin] },
           { "@type": "WebSite", name: personal.name, url: siteBase.href, publisher: { "@id": new URL("#person", siteBase).href } },
         ],
       }} />

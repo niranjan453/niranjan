@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  "/", "/about", "/projects", "/services", "/experience", "/contact", "/privacy",
-  ...["infurnus", "udrah", "signbridge-ai", "apticore", "airroute", "documind-ai"].map((slug) => "/projects/" + slug),
+  "/", "/about", "/projects", "/services", "/experience", "/contact", "/privacy", "/resume",
+  ...["infurnus", "udrah", "spring-bridge-ai", "appti-core", "air-route", "resume-analyzer", "documind-ai"].map((slug) => "/projects/" + slug),
 ];
 const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
 
@@ -64,8 +64,8 @@ test("mobile menu, focus and persistent theme", async ({ page }, testInfo) => {
 test("project navigation discovers exactly six case studies", async ({ page }) => {
   await page.goto("/projects");
   await expect(page.getByRole("link", { name: /View case study for .+/ })).toHaveCount(6);
-  await page.getByRole("link", { name: "View case study for AirRoute" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("AirRoute");
+  await page.getByRole("link", { name: "View case study for Air Route" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Air Route");
   await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible();
 });
 
@@ -88,7 +88,8 @@ test("contact validates, handles failure and retries successfully", async ({ pag
   await expect(page.getByLabel("Full name")).toBeFocused();
   await page.getByLabel("Full name").fill("Ada Example");
   await page.getByLabel("Email address").fill("ada@example.com");
-  await page.getByLabel("Project description").fill("A customer dashboard for order management.");
+  await page.getByLabel("Subject").fill("Catalogue API");
+  await page.getByLabel("Message or project description").fill("A customer dashboard for order management.");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(page.getByText("Please retry.")).toBeVisible();
@@ -115,4 +116,55 @@ test("service details expand and the enquiry carries the chosen service", async 
   await expect(service.getByText("Responsive UI", { exact: false })).toBeVisible();
   await service.getByRole("link", { name: "Enquire about this service" }).click();
   await expect(page.getByLabel("Required service")).toHaveValue("frontend");
+});
+
+test("both approved resumes serve PDFs and offer named downloads", async ({ page }) => {
+  await page.goto("/resume");
+  const cards = page.locator(".resume-list article");
+  await expect(cards).toHaveCount(2);
+  const names = ["niranjan-kumar-ai-ml-resume.pdf", "niranjan-kumar-full-stack-resume.pdf"];
+  for (const [index, name] of names.entries()) {
+    const card = cards.nth(index);
+    const href = await card.getByRole("link", { name: /View resume PDF/ }).getAttribute("href");
+    expect(href).toBe("/resumes/" + name);
+    const pdf = await page.request.get(href!);
+    expect(pdf.headers()["content-type"]).toContain("application/pdf");
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    const download = page.waitForEvent("download");
+    await card.getByRole("link", { name: "Download PDF" }).click();
+    expect((await download).suggestedFilename()).toBe(name);
+  }
+});
+
+test("resume email selection is carried forward and requires consent", async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/turnstile/**", (route) => route.fulfill({
+    contentType: "application/javascript",
+    body: "window.turnstile={render(el,options){options.callback('stub-token');return 'stub';},reset(){},remove(){}};",
+  }));
+  await page.route("**/api/resume/send", (route) => {
+    expect(route.request().postDataJSON()).toMatchObject({ resume: "both", consent: true });
+    return route.fulfill({ status: 202, json: { ok: true, reference: "RESUME-TEST" } });
+  });
+  await page.goto("/resume");
+  await page.getByRole("link", { name: "Send to my email" }).first().click();
+  await expect(page.getByLabel("Resume preference")).toHaveValue("ai-ml");
+  await page.getByLabel("Full name").fill("Ada Example");
+  await page.getByLabel("Email address").fill("ada@example.com");
+  await page.getByRole("button", { name: "Send to my email" }).click();
+  await expect(page.getByText("Consent is required.")).toBeVisible();
+  await page.getByRole("checkbox").check();
+  await page.getByLabel("Resume preference").selectOption("both");
+  await page.getByRole("button", { name: "Send to my email" }).click();
+  await expect(page.getByText(/RESUME-TEST/)).toBeVisible();
+});
+
+test("recruitment enquiries omit project fields and old project URLs redirect", async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/turnstile/**", (route) => route.abort());
+  await page.goto("/contact?purpose=full-time");
+  await expect(page.getByLabel("Purpose of contact")).toHaveValue("full-time");
+  await expect(page.getByLabel("Required service")).toHaveCount(0);
+  await expect(page.getByLabel("Estimated budget")).toHaveCount(0);
+  await page.goto("/projects/airroute");
+  await expect(page).toHaveURL(/\/projects\/air-route$/);
+  await expect(page.getByText(/First prize at the Hackathon/)).toBeVisible();
 });

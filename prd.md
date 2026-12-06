@@ -28,6 +28,7 @@ Target Audience: Startups, Businesses, International Clients and Recruiters
 | University Location | Jaipur, Rajasthan, India |
 | Academic Batch | 2023–2027 |
 | Expected Graduation | 2027 |
+| Degree | B.Tech in Computer Science and Engineering |
 | Education Status | Currently Pursuing |
 | Personal Brand | NK. |
 
@@ -756,9 +757,9 @@ Case Study Route: /projects/udrah
 
 Repository: Private commercial repository. Do not expose without authorization.
 
-Project 03 — SignBridge AI
+Project 03 — Spring Bridge.ai
 
-Full Title: SignBridge AI — Intelligent Sign Language Communication
+Full Title: Spring Bridge.ai — Intelligent Sign Language Communication
 
 Category: Independent AI Project
 
@@ -790,122 +791,21 @@ Computer vision imagery featuring hand landmarks, gesture recognition, intellige
 
 Image File: signbridge-ai.webp
 
-Case Study Route: /projects/signbridge-ai
+Case Study Route: /projects/spring-bridge-ai
 
-Project 04 — AptiCore
+Project 04 — AppTi Core
 
-Full Title: AptiCore — AI Resume Analyzer & Career Intelligence Platform
+AI-powered career coaching platform offering ATS resume scoring, skill-gap analysis, learning roadmaps and mock interviews. Associated technologies include React, Next.js, Node.js, Express, MongoDB and AI APIs. It is distinct from Resume Analyzer. Use the supplied illustrative `apticore.webp` cover. Route /projects/appti-core.
 
-Category: Independent AI Project
+Project 05 — Air Route
 
-Domain: Artificial Intelligence and Career Technology
+Air-quality-aware route planner that compares AQI at waypoints. First prize at the Hackathon on Climate & Wellbeing, August 23–24, 2026, is recorded in both owner-supplied resumes. Use `airroute.webp`. Route /projects/air-route.
 
-Project Description:
+Project 06 — Resume Analyzer
 
-An AI-powered career development and resume analysis platform designed to improve employment readiness through intelligent resume evaluation, skill analysis, and personalized recommendations.
+Standalone resume-analysis project. Route /projects/resume-analyzer. Additional implementation details and approved cover art are pending.
 
-Project Highlights:
-
-- AI-powered resume analysis
-- ATS compatibility evaluation
-- Skill-gap identification
-- Resume improvement recommendations
-- Career development assistance
-- Personalized learning recommendations
-- Interview preparation
-- Intelligent document processing
-
-Proposed Technology Presentation:
-
-Next.js, TypeScript, Node.js, Python, MongoDB, NLP and AI APIs.
-
-Verify implemented features and exact technologies against the project repository.
-
-Visual Direction:
-
-Premium AI analytics dashboard featuring resume evaluation, ATS analysis, document previews, and skill insights.
-
-Image File: apticore.webp
-
-Case Study Route: /projects/apticore
-
-Project 05 — AirRoute
-
-Full Title: AirRoute — Air Quality Aware Route Optimization System
-
-Category: Independent Technology Project
-
-Domain: Environmental Intelligence and Intelligent Transportation
-
-Project Description:
-
-An intelligent route optimization system designed to incorporate air quality and environmental conditions into transportation and navigation decisions.
-
-The platform aims to support environmentally informed route planning by considering pollution exposure alongside traditional navigation parameters.
-
-Project Highlights:
-
-- Air quality monitoring
-- Environment-aware navigation
-- Route optimization
-- Geospatial data analysis
-- Air pollution visualization
-- Alternative route recommendations
-- Pollution exposure analysis
-- Intelligent transportation planning
-
-Proposed Technology Presentation:
-
-Python, Machine Learning, Geospatial APIs, AQI APIs, Google Maps, Route Optimization Algorithms and PostgreSQL/PostGIS.
-
-Verify implemented features and exact technologies against the project repository.
-
-Visual Direction:
-
-Dark geospatial maps featuring air pollution heatmaps, optimized green routes, environmental overlays, and navigation analytics.
-
-Image File: airroute.webp
-
-Case Study Route: /projects/airroute
-
-Project 06 — DocuMind AI
-
-Full Title: DocuMind AI — Intelligent Document Analysis & RAG Platform
-
-Category: Independent Generative AI Project
-
-Domain: Large Language Models and Document Intelligence
-
-Project Description:
-
-An AI-powered document intelligence platform designed to enable users to interact with documents through contextual question answering, semantic retrieval, and intelligent summarization.
-
-Planned Project Highlights:
-
-- PDF and document upload
-- Document processing
-- AI-powered document conversations
-- Retrieval-Augmented Generation
-- Semantic search
-- Document summarization
-- Source-based citations
-- Vector embeddings
-- Context-aware responses
-- Conversational AI interface
-
-Proposed Technology Stack:
-
-Next.js, TypeScript, Python, FastAPI, LangChain, LLM APIs, Vector Database and RAG.
-
-Visual Direction:
-
-Premium document intelligence dashboard featuring PDF previews, conversational AI, document libraries, and contextual source citations.
-
-Image File: documind-ai.webp
-
-Case Study Route: /projects/documind-ai
-
-Project Status: In Development until implementation and GitHub publication are completed.
+DocuMind AI remains an unlisted future idea at /projects/documind-ai. It is excluded from the portfolio list and sitemap.
 
 ---
 
@@ -954,10 +854,11 @@ Do not display fixed service prices, guaranteed delivery timelines, or unsupport
 | Projects | /projects |
 | INFURNUS | /projects/infurnus |
 | UdRah Industries | /projects/udrah |
-| SignBridge AI | /projects/signbridge-ai |
-| AptiCore | /projects/apticore |
-| AirRoute | /projects/airroute |
-| DocuMind AI | /projects/documind-ai |
+| Spring Bridge.ai | /projects/spring-bridge-ai |
+| AppTi Core | /projects/appti-core |
+| Air Route | /projects/air-route |
+| Resume Analyzer | /projects/resume-analyzer |
+| Professional Resumes | /resume |
 | Services | /services |
 | Experience | /experience |
 | Contact | /contact |
@@ -1081,7 +982,7 @@ https://fluxa.pt/ecommerce.html
 
 Visual Type: Professional e-commerce website presentation.
 
-16.3 SignBridge AI
+16.3 Spring Bridge.ai
 
 Required File: signbridge-ai.webp
 
@@ -1095,7 +996,7 @@ https://manavthakkar.github.io/projects/09-gesture-control
 
 Visual Type: Computer vision and hand gesture recognition.
 
-16.4 AptiCore
+16.4 AppTi Core
 
 Required File: apticore.webp
 
@@ -1109,7 +1010,7 @@ https://www.cvproff.no/blog/profil-cv
 
 Visual Type: Resume and career technology.
 
-16.5 AirRoute
+16.5 Air Route
 
 Required File: airroute.webp
 
@@ -1144,10 +1045,10 @@ Visual Type: RAG-powered document question-answering interface.
 | hero-visual.webp | Homepage hero artwork |
 | infurnus.webp | INFURNUS project cover |
 | udrah.webp | UdRah project cover |
-| signbridge-ai.webp | SignBridge AI project cover |
-| apticore.webp | AptiCore project cover |
-| airroute.webp | AirRoute project cover |
-| documind-ai.webp | DocuMind AI project cover |
+| signbridge-ai.webp | Spring Bridge.ai project cover |
+| apticore.webp | AppTi Core illustrative cover |
+| airroute.webp | Air Route project cover |
+| documind-ai.webp | DocuMind AI archived concept cover |
 | og-image.webp | Social media sharing |
 | favicon.svg | Browser favicon |
 | logo.svg | NK. personal brand |
@@ -1176,9 +1077,9 @@ Use the owner-supplied NK-Photos files as the current asset set. Obtain approval
 | --- | --- |
 | INFURNUS | Authorized courier or vehicle dispatch screen in an unbranded phone mockup, or an original photograph of a logistics operation with no visible company or customer data |
 | UdRah Industries | Authorized catalogue or order screen with test records, or neutral packaging on a workbench photographed in natural light |
-| SignBridge AI | Owner-approved hand posture sequence on a neutral background with a minimal landmark overlay |
-| AptiCore | An anonymized sample resume and feedback excerpt on a paper-toned background |
-| AirRoute | Original geospatial diagram with a sourced base map, a discreet air-quality key and two clearly labeled sample routes |
+| Spring Bridge.ai | Owner-approved hand posture sequence on a neutral background with a minimal landmark overlay |
+| AppTi Core | An anonymized sample resume and feedback excerpt on a paper-toned background |
+| Air Route | Original geospatial diagram with a sourced base map, a discreet air-quality key and two clearly labeled sample routes |
 | DocuMind AI | Original document-to-citation diagram, labeled as a concept while development continues |
 | Hero | Owner-supplied workspace photograph in window light with an open laptop and uncluttered surroundings |
 | Sharing image, logo and favicon | Ivory and charcoal NK. typography with a single copper dot, pending approval of the new raster or vector assets |
@@ -1187,136 +1088,28 @@ A conceptual image must never be described as an implemented interface. Do not e
 
 ---
 
-## 17. Contact & Lead Generation System
+## 17. Contact and Resume Requests
 
-Implement a fully functional professional project enquiry system.
+Display approved contact details from the personal data module. Professional email is `niranjankumarnb45@gmail.com`, phone is `+918102896118`, GitHub is `https://github.com/niranjan453`, and LinkedIn is `https://linkedin.com/in/niranjan-kumar-87567a289`. Add WhatsApp only after explicit approval.
 
-17.1 Contact Form Fields
+Contact requires full name, valid email, purpose, subject, message and consent. Phone, organization, country and resume preference are optional. Purpose options cover freelance, full-time, internship, AI/ML, full stack, technical collaboration, business, resume and general enquiries. Freelance requests require a service. Business enquiries can include a service. Budget, currency and timeline are optional for project enquiries and hidden for all other purposes. Keep INR, USD, EUR, GBP and Other currency choices with matching budget ranges.
 
-- Full Name — Required
-- Email Address — Required
-- Company Name — Optional
-- Country — Optional
-- Required Service — Required
-- Estimated Budget — Optional
-- Preferred Currency — Optional
-- Expected Timeline — Optional
-- Project Description — Required
-- Privacy Consent — Required
+The homepage, About, Experience, Contact and footer link to /resume. The home page shows both professional profiles near the contact invitation. Provide explicit view, download and email actions for exactly two role-specific resumes.
 
-17.2 Budget Options
+- AI & Machine Learning Engineer Resume uses `public/resumes/niranjan-kumar-ai-ml-resume.pdf`.
+- Full Stack Software Developer Resume uses `public/resumes/niranjan-kumar-full-stack-resume.pdf`.
 
-- Below ₹25,000
-- ₹25,000–₹50,000
-- ₹50,000–₹1,00,000
-- ₹1,00,000–₹5,00,000
-- Above ₹5,00,000
-- Custom Budget
-- To Be Discussed
-
-For international clients, display appropriate currency-specific ranges.
-
-17.3 Supported Currencies
-
-- INR
-- USD
-- EUR
-- GBP
-- Other
-
-17.4 Timeline Options
-
-- Within One Week
-- Two to Four Weeks
-- One to Three Months
-- Three Months or More
-- Flexible
-- To Be Discussed
-
-17.5 Form Behaviour
-
-- Client-side validation
-- Server-side validation
-- Accessible validation errors
-- Loading state during submission
-- Duplicate submission prevention
-- Spam protection
-- Rate limiting
-- Success confirmation
-- Failure handling
-- Retry support
-
-Do not display a success message when submission has failed.
+Viewing and downloading require no visitor data. Email requests accept either resume or both and require name, email, selection and consent. Verify that the chosen PDFs exist and attach only the approved filenames.
 
 ---
 
-## 18. Email Integration
+## 18. Transactional Email Integration
 
-Use Resend as the proposed transactional email provider.
+POST /api/contact sends an owner notification and visitor acknowledgement. Use the visitor email as Reply-To for the owner, include the enquiry reference, submission time, contact information and all provided request fields, and attach only the explicitly selected resume to the visitor message. POST /api/resume/send notifies the owner and sends the requested approved PDF attachments to the visitor.
 
-18.1 Website Owner Notification
+Use Resend with a verified sender. Use a single batch when there are no attachments and two idempotent send calls when files are attached. Both flows validate request size, origin and inputs, verify their respective Cloudflare Turnstile action, and share persistent rate limiting and duplicate protection through Redis. Return success only after provider acceptance. Live delivery and bounce status depend on the provider.
 
-Subject: New Project Enquiry — [Client Name]
-
-The notification must contain:
-
-- Client name
-- Email address
-- Company name
-- Country
-- Required service
-- Budget
-- Currency
-- Expected timeline
-- Project description
-- Submission timestamp
-- Enquiry reference ID
-
-Set Reply-To to the client's validated email address.
-
-18.2 Client Acknowledgement Email
-
-Subject: Thank You for Your Project Enquiry
-
-Hi [Client Name],
-
-Thank you for reaching out and sharing your project requirements.
-
-I have received your enquiry and will review the details to better understand your objectives, technical requirements, and expected timeline.
-
-I look forward to discussing your project and exploring how we can work together.
-
-Best regards,
-Niranjan Kumar
-Full Stack Software Developer
-
-18.3 Email Design Requirements
-
-- Professional responsive HTML template
-- NK. personal branding
-- Clean typography
-- Consistent colour palette
-- Mobile-friendly layout
-- Plain-text fallback
-- Valid reply-to configuration
-- Secure email handling
-
-18.4 Email Security
-
-- Keep API keys server-side.
-- Use a verified sender domain.
-- Validate email addresses.
-- Prevent email header injection.
-- Prevent spam and automated abuse.
-- Implement rate limiting.
-- Avoid logging sensitive enquiry content unnecessarily.
-- Track provider acceptance and actual delivery separately.
-
-18.5 Email Configuration
-
-The professional recipient email, verified sender address, domain, and Resend credentials must be supplied before production email testing.
-
-Never hardcode production credentials.
+Set `RESEND_API_KEY`, `CONTACT_SENDER_EMAIL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `CONTACT_REDIS_REST_URL`, `CONTACT_REDIS_REST_TOKEN` and `CONTACT_HASH_SECRET` securely. `CONTACT_RECIPIENT_EMAIL` can override the approved owner address. Keep environment secrets server-side.
 
 ---
 
@@ -1378,7 +1171,9 @@ niranjan-portfolio/
 │   │   └── branding/
 │   ├── icons/
 │   ├── favicon.svg
-│   └── resume.pdf
+│   └── resumes/
+│       ├── niranjan-kumar-ai-ml-resume.pdf
+│       └── niranjan-kumar-full-stack-resume.pdf
 ├── src/
 │   ├── app/
 │   │   ├── about/
@@ -1850,8 +1645,8 @@ The website will be considered production-ready only when:
 - Academic batch is correctly shown as 2023–2027.
 - Expected graduation is correctly shown as 2027.
 - Exactly six portfolio projects are implemented.
-- AirRoute is included.
-- AptiCore is included.
+- Air Route is included.
+- AppTi Core is included.
 - Every project has a dedicated case study page.
 - DocuMind AI status accurately reflects completion.
 - Approved project images are used.
@@ -1863,7 +1658,9 @@ The website will be considered production-ready only when:
 - Contact form functions correctly.
 - Website owner receives enquiry emails.
 - Clients receive acknowledgement emails.
-- Resume download functions correctly.
+- Both owner-approved resumes can be viewed and downloaded without submitting personal information.
+- Resume email delivery attaches only the requested PDFs after consent.
+- Hiring and resume enquiries do not require project details.
 - GitHub and LinkedIn links are verified.
 - No broken images remain.
 - No broken navigation links remain.
@@ -1915,17 +1712,16 @@ The website will be considered production-ready only when:
 
 The following information must be confirmed before final publication:
 
-- Exact degree title and specialization.
 - INFURNUS internship joining date.
 - UdRah internship joining and completion dates.
-- Professional email address.
-- GitHub profile URL.
-- LinkedIn profile URL.
-- Updated resume PDF.
+- Approved professional email is `niranjankumarnb45@gmail.com`.
+- Owner-supplied GitHub profile is `https://github.com/niranjan453`.
+- Owner-supplied LinkedIn profile is `https://linkedin.com/in/niranjan-kumar-87567a289`.
+- Keep both owner-approved role-specific resume PDFs current.
 - Individual public project repository links.
 - Verified existing project technology stacks.
 - Confirmed technical skills catalogue.
-- DocuMind AI completion status.
+- Additional Resume Analyzer implementation details and approved cover art.
 - Commercial project publication permissions.
 - Project image usage permissions.
 - Approved hero artwork.

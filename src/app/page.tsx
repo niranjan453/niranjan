@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ContactCTA, Education, ExperienceTimeline, ProjectGrid, Resume, SectionHead, ServiceGrid, Skills, SocialLinks, StartLink } from "@/components/portfolio";
 import { experience, personal } from "@/data/personal";
+import { ResumeSection } from "@/components/resume-section";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(personal.title, "Niranjan Kumar builds web applications, backend services and AI-enabled products. Explore six portfolio projects and enquire about development services.", "/");
@@ -59,6 +60,7 @@ export default function Home() {
     <section className="section section-tint"><div className="wrap split"><SectionHead title="Frequently asked questions." />
       <div className="skills faq">{faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
     </div></section>
+    <ResumeSection />
     <ContactCTA />
   </>;
 }

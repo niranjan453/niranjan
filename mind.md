@@ -341,7 +341,7 @@ This project demonstrates practical backend engineering and commercial applicati
 
 Do not claim sole ownership of the complete platform.
 
-9.3 SignBridge AI
+9.3 Spring Bridge.ai
 
 Category: Artificial Intelligence, Computer Vision and Accessibility
 
@@ -365,76 +365,19 @@ Verify the exact project name, implemented features, and technology stack agains
 
 The project demonstrates the application of artificial intelligence to accessibility and communication.
 
-9.4 AptiCore
+9.4 AppTi Core
 
-Category: Artificial Intelligence and Career Technology
+An AI career coaching platform covering resume scoring, skill-gap analysis, learning roadmaps and mock interviews. It is separate from Resume Analyzer. Use the owner's resume for documented contributions and technology.
 
-Project Context:
+9.5 Air Route
 
-An AI-powered resume analysis and career intelligence application designed to evaluate professional resumes and provide useful career-related insights.
+Air-quality-aware route planning and waypoint AQI comparison. The owner's resumes record first prize in the Hackathon on Climate & Wellbeing, August 23–24, 2026.
 
-Relevant areas include:
+9.6 Resume Analyzer
 
-- Resume analysis.
-- ATS compatibility evaluation.
-- Natural language processing.
-- Skill-gap analysis.
-- AI-powered recommendations.
-- Document processing.
-- Career development assistance.
+An independent project focused on resume analysis. Publish only confirmed scope and keep it separate from AppTi Core.
 
-Verify actual features and technologies against the project repository.
-
-The project demonstrates practical AI integration and intelligent application development.
-
-9.5 AirRoute
-
-Full Name: AirRoute — Air Quality Aware Route Optimization System
-
-Category: Environmental Intelligence and Intelligent Transportation
-
-Project Context:
-
-A route optimization system designed to incorporate environmental conditions and air quality information into transportation decisions.
-
-Relevant areas include:
-
-- Air quality data.
-- Route optimization.
-- Geospatial analysis.
-- Environmental data processing.
-- Map visualization.
-- Pollution exposure analysis.
-- Intelligent navigation.
-
-Verify the exact algorithms, datasets, APIs, technologies, and implemented functionality before publishing detailed technical claims.
-
-The project demonstrates intelligent problem-solving through environmental and geospatial technology.
-
-9.6 DocuMind AI
-
-Category: Generative AI and Document Intelligence
-
-Project Context:
-
-A proposed AI-powered document intelligence platform enabling contextual question answering, document summarization, semantic retrieval, and conversational document analysis.
-
-Planned technologies and capabilities include:
-
-- Python.
-- FastAPI.
-- Next.js.
-- Large language models.
-- Retrieval-Augmented Generation.
-- Vector databases.
-- Embedding models.
-- Semantic search.
-- Document processing.
-- Source citations.
-
-Current Status: In Development.
-
-Do not present this project as completed until its implementation, testing, and repository publication have been verified.
+DocuMind AI is retained as an unlisted future idea and is outside the six-project portfolio.
 
 ---
 
@@ -586,7 +529,8 @@ Required project assets:
 - signbridge-ai.webp
 - apticore.webp
 - airroute.webp
-- documind-ai.webp
+- Resume Analyzer standalone cover pending approval
+- documind-ai.webp is retained for the unlisted future idea
 
 Additional assets:
 
@@ -822,38 +766,13 @@ Minor implementation decisions may be made independently when consistent with th
 
 ## 21. CONTACT AND EMAIL INTELLIGENCE
 
-The contact system is a core business feature.
+Centralize approved public details in the personal data module. The owner approved email `niranjankumarnb45@gmail.com` and phone `+918102896118`, and the supplied resume PDFs identify the GitHub and LinkedIn profiles. Publish WhatsApp only after separate approval. Invite freelance, hiring and collaboration enquiries without promising response times.
 
-It must allow prospective clients to submit meaningful project enquiries.
+The contact form asks purpose, subject, message and consent. Only project enquiries see service, timeline, budget and currency. Recruitment and resume requests require no project details. An explicitly selected resume can be attached to an acknowledgement.
 
-The system must:
+Publish the two approved AI/ML and Full Stack PDFs at /resume, with inline viewing and direct downloads. Use the separate consent-based resume email form to send a visitor only the selection they requested and notify the owner. Validate PDF availability before sending and attach only allowlisted files.
 
-- Validate submitted information.
-- Prevent spam.
-- Prevent duplicate submissions.
-- Apply appropriate rate limits.
-- Notify the website owner.
-- Send an acknowledgement to the prospective client.
-- Display accurate submission status.
-- Handle failures professionally.
-
-Use Resend for transactional email delivery.
-
-All email templates must follow NK. branding.
-
-Emails must be professional, responsive, readable, and concise.
-
-Do not expose API keys.
-
-Do not hardcode private credentials.
-
-Do not simulate successful email delivery.
-
-Do not confuse provider acceptance with confirmed delivery.
-
-If email configuration is missing, clearly report the blocker.
-
-The website must not falsely inform a visitor that their enquiry was successfully received when the backend has failed.
+Both POST endpoints use validated same-origin JSON, purpose-specific Turnstile checks, persistent rate limiting, idempotent Resend submission and safe error handling. Report provider acceptance separately from confirmed delivery. If live delivery is unconfigured, route visitors to the verified email and phone.
 
 ---
 
@@ -1370,23 +1289,21 @@ The current approved product scope includes:
 - Automated and manual testing.
 - Production deployment.
 
-The project is currently defined at the planning and requirements stage.
+The portfolio, contact endpoints and resume access are implemented. Live delivery and deployment require verified service configuration.
 
 Do not assume implementation, deployment, testing, or email configuration has been completed.
 
 Pending Information
 
-- Exact degree and specialization.
 - Internship joining and completion dates.
-- Professional email address.
-- GitHub profile URL.
-- LinkedIn profile URL.
-- Updated resume.
+- Approved professional email is `niranjankumarnb45@gmail.com`.
+- Owner-supplied GitHub profile is `https://github.com/niranjan453`.
+- Owner-supplied LinkedIn profile is `https://linkedin.com/in/niranjan-kumar-87567a289`.
+- Two role-specific resume PDFs supplied by the owner.
 - Individual project repository links.
 - Verified project technology stacks.
 - Confirmed personal technical skills.
-- Exact SignBridge AI project naming.
-- DocuMind AI completion status.
+- Additional Resume Analyzer implementation details and approved cover art.
 - Commercial project publication permissions.
 - Image usage permissions.
 - Approved hero artwork.

@@ -4,8 +4,9 @@ import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { personal } from "@/data/personal";
 import { services } from "@/data/services";
-import { budgetsFor, contactFields, currencies, timelines } from "@/lib/contact-schema";
+import { budgetsFor, contactFields, currencies, isProjectPurpose, purposes, resumeFields, timelines } from "@/lib/contact-schema";
 import { trackEvent } from "./client";
 import { Button } from "./ui/button";
 
@@ -24,12 +25,21 @@ type Widget = {
 type ApiResult = { ok: true; reference: string } | { ok: false; message: string; fields?: Record<string, string[]> };
 const turnstile = () => (window as Window & { turnstile?: Widget }).turnstile;
 
-export function ContactForm({ service, siteKey }: { service: string; siteKey: string }) {
+export function ContactForm({ service = "", initialPurpose = "", initialResume = "", siteKey, resumeChoices, mode = "contact" }: {
+  service?: string;
+  initialPurpose?: string;
+  initialResume?: string;
+  siteKey: string;
+  resumeChoices: ReadonlyArray<readonly [string, string]>;
+  mode?: "contact" | "resume";
+}) {
   const id = useId();
   const challenge = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
   const lock = useRef(false);
   const status = useRef<HTMLDivElement>(null);
+  const [purpose, setPurpose] = useState(initialPurpose);
+  const projectFields = isProjectPurpose(purpose);
   const [ready, setReady] = useState(false);
   const [token, setToken] = useState("");
   const [currency, setCurrency] = useState("");
@@ -43,7 +53,7 @@ export function ContactForm({ service, siteKey }: { service: string; siteKey: st
     const api = turnstile();
     if (!api || !ready || !challenge.current) return;
     const widgetId = api.render(challenge.current, {
-      sitekey: siteKey, action: "contact", theme: "auto", size: challenge.current.clientWidth < 300 ? "compact" : "flexible",
+      sitekey: siteKey, action: mode, theme: "auto", size: challenge.current.clientWidth < 300 ? "compact" : "flexible",
       "response-field": false,
       callback: setToken,
       "expired-callback": () => setToken(""),
@@ -54,14 +64,15 @@ export function ContactForm({ service, siteKey }: { service: string; siteKey: st
     });
     widget.current = widgetId;
     return () => { api.remove(widgetId); widget.current = null; };
-  }, [ready, siteKey]);
+  }, [ready, siteKey, mode]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (lock.current) return;
     const form = event.currentTarget;
     const raw = new FormData(form);
-    const parsed = contactFields.safeParse({ ...Object.fromEntries(raw), consent: raw.has("consent") });
+    const schema = mode === "resume" ? resumeFields : contactFields;
+    const parsed = schema.safeParse({ ...Object.fromEntries(raw), consent: raw.has("consent") });
     setMessage("");
     setErrors({});
     if (!parsed.success) {
@@ -79,7 +90,7 @@ export function ContactForm({ service, siteKey }: { service: string; siteKey: st
     lock.current = true;
     setBusy(true);
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(mode === "resume" ? "/api/resume/send" : "/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...parsed.data, token }),
@@ -90,7 +101,7 @@ export function ContactForm({ service, siteKey }: { service: string; siteKey: st
         setMessage(result.ok ? "The enquiry could not be confirmed. Please retry." : result.message);
         if (!result.ok && result.fields) setErrors(result.fields);
       } else {
-        trackEvent("Contact submission");
+        trackEvent(mode === "resume" ? "Resume email request" : "Contact submission");
         setReference(result.reference);
       }
     } catch {
@@ -125,11 +136,11 @@ export function ContactForm({ service, siteKey }: { service: string; siteKey: st
   const options = (values: readonly string[]) => values.map((value) => [value, value] as const);
 
   return <div className="contact-form">
-    <h2>Project enquiry</h2>
-    {!siteKey && <p className="form-note" role="status">Online enquiries are temporarily unavailable.</p>}
+    <h2>{mode === "resume" ? "Email me a resume" : "Send a message"}</h2>
+    {!siteKey && <p className="form-note">Email <a href={"mailto:" + personal.email}>{personal.email}</a> {mode === "resume" ? "if you’d like a copy in your inbox." : "to tell me what you have in mind."}</p>}
     <div ref={status} tabIndex={-1} role="status" aria-live="polite">
-      {reference && <p className="success-message">Your enquiry was accepted for processing. Reference {reference}.</p>}
-      {message && <p className="error-message">{message}</p>}
+      {reference && <p className="success-message">{mode === "resume" ? "Your resume request was accepted for email delivery." : "Your enquiry was accepted for processing."} Reference {reference}.</p>}
+      {message && <p className="error-message">{message} <a href={"mailto:" + personal.email}>Email Niranjan directly</a>.</p>}
     </div>
     {!reference && siteKey && <>
       <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={() => setReady(true)}
@@ -138,22 +149,34 @@ export function ContactForm({ service, siteKey }: { service: string; siteKey: st
         <div className="form-grid">
           {input("name", "Full name", "text", "name", 100, true)}
           {input("email", "Email address", "email", "email", 254, true)}
-          {input("company", "Company name", "text", "organization", 120)}
-          {input("country", "Country", "text", "country-name", 100)}
-          {dropdown("service", "Required service", services.map(([key, title]) => [key, title] as const), { defaultValue: service, required: true })}
-          {dropdown("timeline", "Expected timeline", options(timelines))}
-          {dropdown("currency", "Preferred currency", options(currencies), { value: currency, onChange: (value) => { setCurrency(value); setBudget(""); } })}
-          {dropdown("budget", "Estimated budget", options(budgetsFor(currency)), { value: budget, onChange: setBudget })}
-          <div className="field full"><label htmlFor={id + "-description"}>Project description (required)</label>
-            <textarea {...fieldProps("description")} minLength={20} maxLength={4000} required placeholder="What are you building, and what would a successful outcome look like?" />
-            {errorText("description")}</div>
+          {mode === "contact" && <>
+            {input("phone", "Phone number", "tel", "tel", 32)}
+            {input("company", "Company or organization", "text", "organization", 120)}
+            {input("country", "Country", "text", "country-name", 100)}
+            {dropdown("purpose", "Purpose of contact", purposes, { required: true, value: purpose, onChange: (value) => {
+              setPurpose(value);
+              setBudget("");
+              setCurrency("");
+            } })}
+            {projectFields && <>
+              {dropdown("service", "Required service", services.map(([key, title]) => [key, title] as const), { defaultValue: service, required: purpose === "freelance" })}
+              {dropdown("timeline", "Expected timeline", options(timelines))}
+              {dropdown("currency", "Preferred currency", options(currencies), { value: currency, onChange: (value) => { setCurrency(value); setBudget(""); } })}
+              {dropdown("budget", "Estimated budget", options(budgetsFor(currency)), { value: budget, onChange: setBudget })}
+            </>}
+            {input("subject", "Subject", "text", "off", 140, true)}
+            <div className="field full"><label htmlFor={id + "-description"}>Message or project description (required)</label>
+              <textarea {...fieldProps("description")} minLength={10} maxLength={4000} required />
+              {errorText("description")}</div>
+          </>}
+          {resumeChoices.length > 0 && dropdown("resume", "Resume preference", resumeChoices, { defaultValue: initialResume, required: mode === "resume" })}
           <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
           <div className="full"><div className="consent">
             <input {...fieldProps("consent")} type="checkbox" required />
-            <label htmlFor={id + "-consent"}>I agree to the processing of my enquiry as described in the <Link href="/privacy">Privacy Policy</Link>.</label>
+            <label htmlFor={id + "-consent"}>{mode === "resume" ? "I agree to receive my selected resume by email. See the " : "I agree to the processing of my enquiry and any resume preference as described in the "}<Link href="/privacy">Privacy Policy</Link>.</label>
           </div>{errorText("consent")}</div>
           <div className="full turnstile" ref={challenge} />
-          <Button disabled={busy} type="submit">{busy ? "Submitting…" : "Send enquiry"}<ArrowUpRight size={17} aria-hidden="true" /></Button>
+          <Button disabled={busy} type="submit">{busy ? "Submitting…" : mode === "resume" ? "Send to my email" : "Send enquiry"}<ArrowUpRight size={17} aria-hidden="true" /></Button>
         </div>
       </form>
     </>}

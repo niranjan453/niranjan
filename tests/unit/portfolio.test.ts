@@ -8,8 +8,8 @@ import { enquiry } from "../fixture";
 
 describe("project data", () => {
   it("contains exactly six unique approved case studies", () => {
-    expect(projects.map(({ slug }) => slug)).toEqual(["infurnus", "udrah", "signbridge-ai", "apticore", "airroute", "documind-ai"]);
-    expect(getProject("documind-ai")?.status).toBe("In development");
+    expect(projects.map(({ slug }) => slug)).toEqual(["infurnus", "udrah", "spring-bridge-ai", "appti-core", "air-route", "resume-analyzer"]);
+    expect(getProject("documind-ai")?.status).toBe("Future project idea");
     expect(getProject("missing")).toBeUndefined();
   });
 
@@ -18,8 +18,8 @@ describe("project data", () => {
   });
 
   it("generates canonical and share metadata for case studies", () => {
-    const path = "/projects/airroute";
-    const meta = pageMetadata("AirRoute", "Air quality aware routing", path);
+    const path = "/projects/air-route";
+    const meta = pageMetadata("Air Route", "Air quality aware routing", path);
     expect(meta.alternates?.canonical).toBe(path);
     expect(meta.openGraph?.url).toBe(path);
   });
@@ -34,6 +34,12 @@ describe("enquiry validation", () => {
     { name: "Ada\r\nBcc: dangerous@example.com" },
     { email: "invalid address" },
     { service: "unlisted" },
+    { service: "" },
+    { phone: "invalid number" },
+    { subject: "oops\r\nBcc: injected" },
+    { subject: "" },
+    { purpose: "" },
+    { resume: "../../secret" },
     { currency: "GBP" },
     { timeline: "Yesterday" },
     { description: "Short" },

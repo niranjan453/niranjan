@@ -19,6 +19,19 @@ const csp = [
 const config: NextConfig = {
   poweredByHeader: false,
   experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
+  outputFileTracingIncludes: {
+    "/api/contact": ["./public/resumes/*.pdf"],
+    "/api/resume/send": ["./public/resumes/*.pdf"],
+    "/contact": ["./public/resumes/*.pdf"],
+    "/resume": ["./public/resumes/*.pdf"],
+  },
+  async redirects() {
+    return [
+      { source: "/projects/signbridge-ai", destination: "/projects/spring-bridge-ai", permanent: true },
+      { source: "/projects/apticore", destination: "/projects/appti-core", permanent: true },
+      { source: "/projects/airroute", destination: "/projects/air-route", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "Content-Security-Policy", value: csp },

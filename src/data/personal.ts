@@ -4,9 +4,11 @@ export const personal = {
   title: "Full Stack Software Developer",
   location: "Jaipur, Rajasthan, India",
   tagline: "Engineering Intelligent, Scalable Digital Solutions.",
-  email: process.env.NEXT_PUBLIC_PROFESSIONAL_EMAIL,
-  github: process.env.NEXT_PUBLIC_GITHUB_URL,
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL,
+  email: "niranjankumarnb45@gmail.com",
+  phone: "+918102896118",
+  availability: "Open to discussing freelance projects, professional opportunities, and technology collaborations.",
+  github: "https://github.com/niranjan453",
+  linkedin: "https://linkedin.com/in/niranjan-kumar-87567a289",
 } as const;
 
 export const education = {
@@ -41,5 +43,6 @@ export const navigation = [
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
   { href: "/experience", label: "Experience" },
+  { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
 ] as const;

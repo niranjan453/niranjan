@@ -1,6 +1,8 @@
 export const enquiry = {
   name: "Ada Example",
   email: "ada@example.com",
+  purpose: "freelance",
+  subject: "Project catalogue API",
   service: "backend",
   currency: "USD" as const,
   budget: "US$500–US$1,000",
