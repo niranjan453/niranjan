@@ -94,6 +94,17 @@ describe("POST /api/contact", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it("preserves a same-origin local request when Next normalizes the request URL hostname", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.stubEnv("RESEND_API_KEY", "");
+    const response = await POST(request(enquiry, {
+      Origin: "http://127.0.0.1:3000",
+      Host: "127.0.0.1:3000",
+    }));
+    expect(response.status).toBe(503);
+    expect(await response.json()).toMatchObject({ ok: false, message: "Online enquiries are temporarily unavailable." });
+  });
+
   it("rejects cross-origin requests", async () => {
     expect((await POST(request(enquiry, { Origin: "https://another.example" }))).status).toBe(403);
   });

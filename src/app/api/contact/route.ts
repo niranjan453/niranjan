@@ -34,7 +34,10 @@ async function readLimitedBody(req: Request) {
 
 export async function POST(req: Request) {
   const url = new URL(req.url);
-  const allowedOrigin = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).origin : url.origin;
+  const incomingHost = req.headers.get("host") || url.host;
+  const allowedOrigin = process.env.NEXT_PUBLIC_SITE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SITE_URL).origin
+    : url.protocol + "//" + incomingHost;
   if (req.headers.get("origin") !== allowedOrigin) return failure(403, "Submit enquiries from the contact page.");
   if (req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     return failure(415, "The enquiry must use JSON.");
